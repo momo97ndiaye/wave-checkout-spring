@@ -18,14 +18,20 @@ Un paiement `SUCCEEDED` ne change plus de statut, quel que soit l'ordre d'arriv�
 
 ## Stack
 
-Java 17 · Spring Boot 3.3 · Spring Data JPA · PostgreSQL · Flyway · RestClient · springdoc-openapi · JUnit 5 · GitHub Actions
+Java 17 · Spring Boot 3.3 · Spring Data JPA · PostgreSQL · Flyway · RestClient · springdoc-openapi · JUnit 5 · Docker · GitHub Actions
 
 ## Lancer en local
 
 ```bash
-docker compose up -d
 export WAVE_API_KEY=...          # clé API Wave Business
 export WAVE_SIGNING_SECRET=...   # secret de signature des webhooks
+docker compose --profile app up -d --build   # PostgreSQL + API
+```
+
+Ou en développement :
+
+```bash
+docker compose up -d             # PostgreSQL seul
 mvn spring-boot:run
 ```
 

@@ -7,3 +7,15 @@ services:
       POSTGRES_PASSWORD: wave
     ports:
       - "5432:5432"
+
+  app:
+    build: .
+    depends_on:
+      - postgres
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/wave
+      WAVE_API_KEY: ${WAVE_API_KEY:-}
+      WAVE_SIGNING_SECRET: ${WAVE_SIGNING_SECRET:-change-me}
+    ports:
+      - "8080:8080"
+    profiles: [app]
